@@ -15,3 +15,13 @@ _2017/05/12_
 _2017/05/16_
 
 - Homogenized action gestures across modes.
+
+### Version 1.3.8
+_2017/05/22_
+
+- Build optimization to improve library size.
+
+### Version 1.3.9
+_2017/06/01_
+
+- New MDN-only SDK.
