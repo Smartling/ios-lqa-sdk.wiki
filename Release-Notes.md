@@ -1,4 +1,10 @@
 ***
+### Version 1.4.0
+_2017/06/07_
+
+- New method for manually taking screenshots in context capture mode.
+
+
 ### Version 1.3.9
 _2017/06/01_
 
