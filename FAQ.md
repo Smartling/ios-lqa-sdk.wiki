@@ -6,7 +6,7 @@ The SDK's categories are not being linked. Please make sure your `Other linker f
 
 #### My app crashes with the error `[__NSCFString sl_stringWithCues]: unrecognized selector sent to instance`
 
-The SDK's categories are not being linked. Please make sure your `Other linker flags` project parameter includes the `-ObjC` flag. If that doesn't solve it, try the `-all_load` or `-force_load` flags.
+See **My app won't build, symbols are missing.**
 
 # Mobile Delivery Network (Over the air translation updates)
 
