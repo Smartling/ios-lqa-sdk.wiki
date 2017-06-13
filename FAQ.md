@@ -1,4 +1,4 @@
-## SDK integration
+# SDK integration
 
 #### My app won't build, symbols are missing.
 
@@ -8,7 +8,7 @@ The SDK's categories are not being linked. Please make sure your `Other linker f
 
 The SDK's categories are not being linked. Please make sure your `Other linker flags` project parameter includes the `-ObjC` flag. If that doesn't solve it, try the `-all_load` or `-force_load` flags.
 
-## Mobile Delivery Network (Over the air translation updates)
+# Mobile Delivery Network (Over the air translation updates)
 
 #### I get the error `MDN disabled for this project` at launch.
 
@@ -18,7 +18,7 @@ Please contact a team member at Smartling to enable MDN for your project and pro
 
 Your OTA key was given to you by your contact at Smartling when enabling MDN for your project. Please contact us and we will send it to you again.
 
-## Context Capture
+# Context Capture
 
 #### I get the error `Failed to start Smartling: API User ID or Secret missing for Context Capture mode. Please include the API User ID and Secret in the options dictionary as SLAPIUserId and SLAPIUserSecret.` at launch.
 
@@ -31,3 +31,27 @@ Please turn on debug logging by setting the Smartling start option `SLLogging` t
 #### After taking a screenshot, I see the message `No string UIDs provided` in the console. My screnshot doesn't get uploaded.
 
 This issue occurs when the strings found in the screenshot have not been added to your Smartling project for the app's current version. You may need to upload your latest `strings` and `stringsdict` files to Smartling, and make sure their path starts with the correct version number in Smartling. You can learn more about importing strings files in the [integration documentation](https://github.com/Smartling/ios-lqa-sdk).
+
+# In-App Review
+
+#### My localized strings come up with extra blank characters.
+
+This behavior is normal in In-App Review and Context Capture modes, or if you have enabled runtime locale switching in OTA updates mode. The SDK adds invisible characters at the beginning and the end of every localized string, and around value placeholders. That's how it is able to identify localized strings in your interface.
+
+Therefore, the string:
+```
+"You have %@ new messages"
+```
+
+will actually be displayed in your app as:
+```
+"\u200bYou have \u2062%@\u2063 new messages\u2064"
+```
+
+These characters are invisible to the user and won't affect the size of your text labels, however it will change the length of the string. For this reason, you might want to disable the Smartling SDK in your test targets, if any of your tests rely on string matching or length of your localized strings.
+
+# Testing
+
+#### My tests are failing after enabling the Smartling SDK
+
+See **In-App Review** > **My localized strings come up with extra blank characters.**
