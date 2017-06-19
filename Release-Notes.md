@@ -1,4 +1,10 @@
 ***
+
+### Version 1.4.3
+_2017/06/19_
+
+- Enabled Bitcode for `Smartling-framework`
+
 ### Version 1.4.0
 _2017/06/07_
 
