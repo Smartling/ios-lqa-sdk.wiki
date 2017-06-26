@@ -18,6 +18,14 @@ Please contact a team member at Smartling to enable MDN for your project and pro
 
 Your OTA key was given to you by your contact at Smartling when enabling MDN for your project. Please contact us and we will send it to you again.
 
+#### What URLs does the SDK connect to?
+
+The SDK will connect only to https://mdn-cdn.smartling.com and https://mdn.smartling.com to check for localization updates and report SDK event activity to Smartling.
+
+#### What failures may occur?
+
+The SDK does not cause any user visible failures. If connections to Smartling's services (as detailed above) fail or a request cannot be satisfied the the current time, the SDK will simply try again later. 
+
 # Context Capture
 
 #### I get the error `Failed to start Smartling: API User ID or Secret missing for Context Capture mode. Please include the API User ID and Secret in the options dictionary as SLAPIUserId and SLAPIUserSecret.` at launch.
